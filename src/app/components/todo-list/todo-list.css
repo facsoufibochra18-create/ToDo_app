@@ -1,0 +1,24 @@
+.list-group-item {
+  margin-bottom: 10px;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+
+.list-group-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.list-group-item-warning {
+  border-left: 4px solid #ffc107;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.875rem;
+}
+
+h2 {
+  color: #333;
+  font-weight: 600;
+}

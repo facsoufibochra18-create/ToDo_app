@@ -1,0 +1,94 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0 text-center">
+            <i class="bi bi-box-arrow-in-right me-2"></i>
+            Authentication
+          </h4>
+        </div>
+        
+        <div class="card-body">
+          <!-- Formulaire de connexion -->
+          <div *ngIf="!isLoggedIn">
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+              <div class="mb-3">
+                <label for="login" class="form-label">Email</label>
+                <input type="email" 
+                       class="form-control" 
+                       id="login" 
+                       formControlName="login"
+                       placeholder="Enter your email">
+                <div *ngIf="loginForm.get('login')?.invalid && loginForm.get('login')?.touched" 
+                     class="text-danger">
+                  <small *ngIf="loginForm.get('login')?.errors?.['required']">
+                    Email is required
+                  </small>
+                  <small *ngIf="loginForm.get('login')?.errors?.['email']">
+                    Please enter a valid email
+                  </small>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" 
+                       class="form-control" 
+                       id="password" 
+                       formControlName="password"
+                       placeholder="Enter your password">
+                <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" 
+                     class="text-danger">
+                  <small *ngIf="loginForm.get('password')?.errors?.['required']">
+                    Password is required
+                  </small>
+                  <small *ngIf="loginForm.get('password')?.errors?.['minlength']">
+                    Password must be at least 4 characters
+                  </small>
+                </div>
+              </div>
+
+              <!-- Message d'erreur -->
+              <div *ngIf="loginError" class="alert alert-danger">
+                {{ loginError }}
+              </div>
+
+              <!-- Informations de test -->
+              <div class="alert alert-info">
+                <strong>Test credentials:</strong><br>
+                Email: test@example.com<br>
+                Password: password
+              </div>
+
+              <button type="submit" 
+                      class="btn btn-primary w-100"
+                      [disabled]="loginForm.invalid">
+                <i class="bi bi-box-arrow-in-right me-2"></i>
+                Sign In
+              </button>
+            </form>
+          </div>
+
+          <!-- Message de bienvenue quand connecté -->
+          <div *ngIf="isLoggedIn" class="text-center">
+            <div class="alert alert-success">
+              <h5>You are logged in!</h5>
+              <p>Welcome to the Todo App</p>
+            </div>
+            
+            <button class="btn btn-primary me-2" (click)="goToTodos()">
+              <i class="bi bi-list me-1"></i>
+              Go to Todos
+            </button>
+            
+            <button class="btn btn-danger" (click)="logout()">
+              <i class="bi bi-box-arrow-right me-1"></i>
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

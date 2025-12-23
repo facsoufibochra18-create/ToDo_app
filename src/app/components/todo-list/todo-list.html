@@ -1,0 +1,79 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Todo List</h2>
+    <button class="btn btn-primary" (click)="showAddTodoForm()">
+      <i class="bi bi-plus-circle"></i> Add New Todo
+    </button>
+  </div>
+
+  <!-- Liste des todos -->
+  <div *ngIf="todos.length === 0" class="alert alert-info">
+    No todos found. Create your first todo!
+  </div>
+
+  <div class="list-group">
+    <!-- Ajoutez trackBy: trackByTodoId -->
+    <div *ngFor="let todo of todos | todo; trackBy: trackByTodoId" 
+         class="list-group-item list-group-item-action"
+         appTodo
+         [class.list-group-item-warning]="todo.isUrgent">
+      
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+          <!-- Statut (done/not done) -->
+          <i [class]="todo.done ? 'bi bi-check-circle-fill text-success' : 'bi bi-x-circle-fill text-danger'"
+             class="me-3 fs-5">
+          </i>
+          
+          <!-- Nom du todo -->
+          <div>
+            <h5 class="mb-1">{{ todo.name }}</h5>
+            <small class="text-muted">
+              Due: {{ todo.end_date | date:'dd/MM/yyyy' }}
+              | Created: {{ todo.creation_date | date:'dd/MM/yyyy' }}
+            </small>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div>
+          <button class="btn btn-sm btn-info me-2" 
+                  (click)="showTodoDetail(todo)" 
+                  title="View Details">
+            <i class="bi bi-eye"></i>
+          </button>
+          
+          <button class="btn btn-sm btn-warning me-2" 
+                  (click)="showUpdateForm(todo)" 
+                  title="Edit">
+            <i class="bi bi-pencil"></i>
+          </button>
+          
+          <button class="btn btn-sm btn-danger" 
+                  (click)="deleteTodo(todo.todoId!)" 
+                  title="Delete">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <app-todo-detail *ngIf="showDetail && selectedTodo"
+                   [todo]="selectedTodo!"
+                   (close)="hideDetail()"
+                   (todoUpdated)="onTodoUpdated($event)">
+  </app-todo-detail>
+
+  <app-todo-template-driven-form *ngIf="showAddForm"
+                                 (close)="hideAddTodoForm()"
+                                 (todoAdded)="onTodoAdded($event)">
+  </app-todo-template-driven-form>
+
+  <app-update-todo *ngIf="showUpdate && selectedTodo"
+                   [todo]="selectedTodo!"
+                   (close)="hideUpdateForm()"
+                   (todoUpdated)="onTodoUpdated($event)">
+  </app-update-todo>
+</div>
